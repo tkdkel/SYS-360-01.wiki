@@ -2,4 +2,4 @@
 > Cloud Administration & Deployment
 
 ## Labs
-* [[Lab 1-1 (Accessing the AWS Sandbox in Cloud Foundations Course)]]  
+* [[Lab 1‐1 (Accessing the AWS Sandbox in Cloud Foundations Course)]]  
