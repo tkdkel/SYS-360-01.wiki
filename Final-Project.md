@@ -1,7 +1,5 @@
-Link to web app: [Kel's SYS360 Final](http://52.4.206.80/wordpress/)
-
-  [[Part 1]]  
-  [[Part 2]]  
+### Link to web app: 
+[Kel's SYS360 Final](http://52.4.206.80/wordpress/)
 
 # Part 1
 The objective of part 1 of this project was to build a LAMP Stack in which the Database (MySQL) is on a separate server on a private subnet from the web server.
