@@ -1,4 +1,3 @@
-# Part 1
 The objective of part 1 of this project was to build a LAMP Stack in which the Database (MySQL) is on a separate server on a private subnet from the web server.
 
 **<ins>Requirements:</ins>**
