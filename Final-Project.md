@@ -327,4 +327,7 @@ The last task for the final was to create a trail to audit management and insigh
 
 ![image](https://github.com/tkdkel/SYS-360-01/assets/71239751/7dd5e5cc-648c-4300-8338-e22042b34be6)
 
-Then I sat and waited about 15-20 minutes for logs to go through. Then I went to the S3 bucket I created and was able to view the logs. 
+Then I sat and waited about 15-20 minutes for logs to go through. 
+
+## Issues Encountered
+I'm unsure of what went wrong here, but I have been unable to see any of my logs, despite having them enabled and __most likely__ set up correctly. It's definitely possible that I went wrong somewhere and it was small enough of an error that I didn't notice it, so I'll have to go back tomorrow to look through this section specifically to see if I can find what's wrong. The lack of logs has somewhat stopped me dead in my tracks for the project, since it was the last section I had to do. For now, this is as far as I've gotten.  
