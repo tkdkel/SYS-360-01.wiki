@@ -276,3 +276,55 @@ This allowed me to install WordPress and log in. I set up a theme quickly and wa
 
 4. Web server to Database server - unsuccessful ssh 
   ![image](https://github.com/tkdkel/SYS-360-01/assets/71239751/7f49738e-4c9a-488a-a288-b59443438518)
+
+# Part 2
+The goal for part to was to enhance monitoring, auditing, and security in your environment with CloudWatch, CloudTrail and TLS.
+
+**<ins>Requirements</ins>**
+* CloudWatch for Instance Metrics
+  * Detailed monitoring for Web and DB instances
+  * Basic Monitoring for JumpBox
+* CloudWatch Alarms
+  * Set CloudWatch Alarms for instance thresholds
+* CloudTrail for AWS auditing
+  * Configure Cloudtrail to audit Management and Insight Events
+  * Log CloudTrail to CloudWatch
+
+## CloudWatch for Instance Monitoring
+To start part 2, I had to set up detailed monitoring for `web-kel` and `mysql-kel`. In Services -> EC2 -> Instances, I right-clicked `mysql-kel` and went to "Monitor and troubleshoot" -> "Manage detailed monitoring". I enabled it and clicked "Confirm", then repeated the process with `web-kel`.
+
+![image](https://github.com/tkdkel/SYS-360-01/assets/71239751/9163d8bf-4277-4934-849e-eb0a26f74b78)
+![image](https://github.com/tkdkel/SYS-360-01/assets/71239751/321295b2-149d-477f-b28d-9a0868820f29)
+
+## CloudWatch Alarms
+I looked into some useful CloudWatch Alarms and found an Amazon AWS document called [Best Practice Alarm Recommendations for AWS services](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Best-Practice-Alarms.html) that showed me a way to get recommended alarms based on my environment. In Services -> CloudWatch -> Metrics -> All Metrics, there was a Metrics section with a toggle for "Alarm recommendations". I toggled it and looked through the categories, and chose three alarms that I thought would be useful. I created the alarms by opening the category, choosing a metric, and picking a rule from the dropdown. The alarms I implemented were:
+* NATGateway
+  * NAT Gateway Metrics
+    * PacketsDropCount
+* EC2
+  * Per-Instance Metrics
+    * CPUUtilization (jumpbox)
+* EC2
+  * Per-Instance Metrics
+    * StatusCheckFailed (web)
+
+![image](https://github.com/tkdkel/SYS-360-01/assets/71239751/23a1e844-d633-43d3-a71b-db51cfcafe13)
+![image](https://github.com/tkdkel/SYS-360-01/assets/71239751/3cbc296b-b003-41f1-a052-f8c7af140085)
+
+I also created a little dashboard so I could see the alarm statuses and metrics at the same time. 
+
+![image](https://github.com/tkdkel/SYS-360-01/assets/71239751/f1fbd5f1-fa61-4ae8-ae13-58aadff1c209)
+
+## CloudTrail for AWS Auditing
+The last task for the final was to create a trail to audit management and insight events. In Services -> CloudTrail -> Create trail, I created a trail with the following settings:
+
+**CLOUDTRAIL SETTINGS**
+* Trail name: `final-trail`
+* Storage location: `Create new S3 bucket`
+* Trail log bucket and folder: `bucket-kel`
+* Log file SSE-KMS encryption: `disabled`
+* Insight events: `enabled`
+
+![image](https://github.com/tkdkel/SYS-360-01/assets/71239751/7dd5e5cc-648c-4300-8338-e22042b34be6)
+
+Then I sat and waited about 15-20 minutes for logs to go through. Then I went to the S3 bucket I created and was able to view the logs. 
